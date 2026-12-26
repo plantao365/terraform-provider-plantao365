@@ -42,16 +42,19 @@ func (r *teamParametersResource) Metadata(_ context.Context, req resource.Metada
 }
 
 func (r *teamParametersResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	flag := schema.BoolAttribute{Optional: true, Computed: true,
-		PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}}
+	flag := func(description string) schema.BoolAttribute {
+		return schema.BoolAttribute{Optional: true, Computed: true, Description: description,
+			PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}}
+	}
 	resp.Schema = schema.Schema{
-		Description: "Parâmetros da equipe. destroy só remove do estado; os valores ficam na aplicação.",
+		Description: "Parâmetros da equipe. Atributo omitido mantém o valor atual da aplicação. `destroy` só remove do estado; os valores ficam na aplicação.",
 		Attributes: map[string]schema.Attribute{
-			"team_id": schema.StringAttribute{Required: true,
+			"team_id": schema.StringAttribute{Required: true, Description: "Id da equipe.",
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}},
-			"allow_consecutive_shifts": flag,
-			"include_pending_members":  flag,
+			"allow_consecutive_shifts": flag("Se `false`, a mesma pessoa não é escalada em dois dias seguidos. Padrão da aplicação: `true`."),
+			"include_pending_members":  flag("Se `true`, quem ainda não aceitou o convite entra na geração da escala. Padrão da aplicação: `false`."),
 			"generation_window_days": schema.Int64Attribute{Optional: true, Computed: true,
+				Description:   "A escala só pode ser gerada até hoje + N dias. De 1 a 365. Padrão da aplicação: 30.",
 				PlanModifiers: []planmodifier.Int64{int64planmodifier.UseStateForUnknown()}},
 		},
 	}
@@ -148,8 +151,9 @@ func (r *auditRetentionResource) Metadata(_ context.Context, req resource.Metada
 
 func (r *auditRetentionResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Retenção da auditoria em dias. destroy só remove do estado.",
-		Attributes:  map[string]schema.Attribute{"days": schema.Int64Attribute{Required: true}},
+		Description: "Retenção da auditoria. Configuração única e global: declare no máximo uma. `destroy` só remove do estado.",
+		Attributes: map[string]schema.Attribute{"days": schema.Int64Attribute{Required: true,
+			Description: "Dias de retenção, de 1 a 365. O padrão da aplicação é 90."}},
 	}
 }
 

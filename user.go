@@ -51,12 +51,13 @@ func (r *userResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 		Description: "Pessoa cadastrada. A API não exclui usuários: destroy apenas desativa.",
 		Attributes: map[string]schema.Attribute{
 			"id":   idAttribute(),
-			"name": schema.StringAttribute{Required: true},
-			"email": schema.StringAttribute{Required: true, Description: "Em minúsculas.",
+			"name": schema.StringAttribute{Required: true, Description: "Nome da pessoa, até 200 caracteres."},
+			"email": schema.StringAttribute{Required: true, Description: "E-mail em letras minúsculas. Mudar recria o recurso.",
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}},
-			"active": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true)},
+			"active": schema.BoolAttribute{Optional: true, Computed: true, Default: booldefault.StaticBool(true),
+				Description: "Se o usuário está ativo. Padrão: `true`."},
 			// Sem UseStateForUnknown: a API troca o papel global sozinha conforme os vínculos.
-			"role_id": schema.StringAttribute{Optional: true, Computed: true, Description: "Papel global (opcional)."},
+			"role_id": schema.StringAttribute{Optional: true, Computed: true, Description: "Id do papel global. A aplicação pode trocá-lo conforme os vínculos com equipes."},
 		},
 	}
 }

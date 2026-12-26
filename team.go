@@ -43,11 +43,11 @@ func (r *teamResource) Metadata(_ context.Context, req resource.MetadataRequest,
 }
 
 func (r *teamResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{Attributes: map[string]schema.Attribute{
+	resp.Schema = schema.Schema{Description: "Equipe. A API recusa excluir a equipe principal e equipes com escalas.", Attributes: map[string]schema.Attribute{
 		"id":            idAttribute(),
-		"name":          schema.StringAttribute{Required: true},
-		"dashboard_url": schema.StringAttribute{Optional: true},
-		"avatar":        schema.StringAttribute{Optional: true},
+		"name":          schema.StringAttribute{Required: true, Description: "Nome único da equipe, até 100 caracteres."},
+		"dashboard_url": schema.StringAttribute{Optional: true, Description: "URL http(s) do painel da equipe, até 500 caracteres."},
+		"avatar":        schema.StringAttribute{Optional: true, Description: "Avatar curto, como um emoji, até 16 caracteres."},
 	}}
 }
 

@@ -55,15 +55,20 @@ func (r *teamMemberResource) Schema(_ context.Context, _ resource.SchemaRequest,
 	resp.Schema = schema.Schema{
 		Description: "Vínculo de uma pessoa a uma equipe. Vínculo novo nasce como convite pendente.",
 		Attributes: map[string]schema.Attribute{
-			"id":      idAttribute(),
-			"team_id": schema.StringAttribute{Required: true, PlanModifiers: replace},
-			"user_id": schema.StringAttribute{Required: true, PlanModifiers: replace},
-			"role_id": schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: keep},
+			"id": schema.StringAttribute{Computed: true, PlanModifiers: keep, Description: "`<team_id>/<user_id>`."},
+			"team_id": schema.StringAttribute{Required: true, PlanModifiers: replace,
+				Description: "Id da equipe. Mudar recria o vínculo."},
+			"user_id": schema.StringAttribute{Required: true, PlanModifiers: replace,
+				Description: "Id do usuário. Mudar recria o vínculo."},
+			"role_id": schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: keep,
+				Description: "Id do papel na equipe. Omitido em um vínculo novo, usa o papel de membro."},
 			"participates_in_rotation": schema.BoolAttribute{Optional: true, Computed: true,
+				Description:   "Se a pessoa entra no rodízio da escala. Padrão: `true`. Tirar quem tem plantão publicado deve ser feito pela tela.",
 				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}},
-			"joined_at": schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: keep, Description: "AAAA-MM-DD"},
+			"joined_at": schema.StringAttribute{Optional: true, Computed: true, PlanModifiers: keep, Description: "Data de ingresso na equipe, no formato AAAA-MM-DD. Omitida em um vínculo novo, é a data de hoje."},
 			// Muda fora do Terraform (a pessoa aceita ou recusa).
-			"status": schema.StringAttribute{Computed: true},
+			"status": schema.StringAttribute{Computed: true,
+				Description: "Situação do convite (ex.: `pending`, `accepted`). Muda fora do Terraform, quando a pessoa responde."},
 		},
 	}
 }
