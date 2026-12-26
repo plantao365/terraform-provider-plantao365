@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.svg" width="96" alt="Plantão365 + Terraform" /></p>
+<p align="center"><img src="docs/terraform-icon.png" width="96" alt="Plantão365 + Terraform" /></p>
 
 # Terraform: provider e módulo do Plantão365
 
