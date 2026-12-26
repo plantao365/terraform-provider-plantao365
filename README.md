@@ -1,12 +1,12 @@
 <p align="center"><img src="docs/terraform-icon.png" width="96" alt="Plantão365 + Terraform" /></p>
 
-# Terraform: provider e módulo do Plantão365
+# Terraform: provider do Plantão365
 
 [![ci](https://github.com/plantao365/terraform-provider-plantao365/actions/workflows/ci.yml/badge.svg)](https://github.com/plantao365/terraform-provider-plantao365/actions/workflows/ci.yml)
 
 Configura o [Plantão365](https://github.com/plantao365/app) como código: papéis e permissões, usuários, equipes, membros, parâmetros das equipes e retenção da auditoria.
 
-> **Status: em desenvolvimento.** Ainda não publicado no Terraform Registry; o provider é compilado localmente.
+Publicado no Terraform Registry: [`plantao365/plantao365`](https://registry.terraform.io/providers/plantao365/plantao365/latest). O `terraform init` baixa o provider.
 
 Uso detalhado na **[wiki](https://github.com/plantao365/terraform-provider-plantao365/wiki)**:
 
@@ -18,7 +18,7 @@ Uso detalhado na **[wiki](https://github.com/plantao365/terraform-provider-plant
 
 - Plantão365 **2.16.0 ou mais novo** (tokens de API).
 - Terraform 1.5 ou mais novo.
-- Go 1.25 ou mais novo, para compilar.
+- Go 1.25 ou mais novo, só para compilar a partir do código.
 - Um [token de API](https://github.com/plantao365/terraform-provider-plantao365/wiki/Token-de-API).
 
 ## Exemplo
@@ -34,7 +34,8 @@ terraform {
 provider "plantao365" {}
 
 module "config" {
-  source = "git::https://github.com/plantao365/terraform-provider-plantao365.git//modules/config?ref=main"
+  source  = "plantao365/config/plantao365"
+  version = "~> 1.0"
 
   users = { "ana@example.com" = { name = "Ana" } }
   teams = { "NOC" = { members = { "ana@example.com" = { role = "Gestor" } } } }
@@ -70,8 +71,7 @@ Exemplo completo em [`examples/basic`](examples/basic/main.tf).
 | Caminho | Papel |
 | --- | --- |
 | `*.go` | provider `plantao365` (terraform-plugin-framework) |
-| `modules/config` | módulo que declara a configuração inteira em mapas |
-| `examples/basic` | exemplo de uso do módulo |
+| `examples/basic` | exemplo de uso do [módulo `plantao365/config`](https://registry.terraform.io/modules/plantao365/config/plantao365/latest) ([repositório](https://github.com/plantao365/terraform-plantao365-config)) |
 | `docs/` | ícone |
 
 ## Desenvolvimento

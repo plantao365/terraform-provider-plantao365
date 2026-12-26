@@ -10,7 +10,8 @@ terraform {
 provider "plantao365" {}
 
 module "config" {
-  source = "../../modules/config"
+  source  = "plantao365/config/plantao365"
+  version = "~> 1.0"
 
   roles = {
     "Plantonista Sênior" = {
