@@ -60,18 +60,21 @@ func (r *roleResource) Metadata(_ context.Context, req resource.MetadataRequest,
 }
 
 func (r *roleResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{Attributes: map[string]schema.Attribute{
-		"id":          idAttribute(),
-		"name":        schema.StringAttribute{Required: true},
-		"description": schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString("")},
-		"permissions": schema.SetAttribute{Required: true, ElementType: types.StringType},
+	resp.Schema = schema.Schema{Description: "Papel e as permissões que ele concede.", Attributes: map[string]schema.Attribute{
+		"id":   idAttribute(),
+		"name": schema.StringAttribute{Required: true, Description: "Nome do papel, até 100 caracteres. Único, sem diferenciar maiúsculas."},
+		"description": schema.StringAttribute{Optional: true, Computed: true, Default: stringdefault.StaticString(""),
+			Description: "Descrição, até 500 caracteres. Padrão: vazia."},
+		"permissions": schema.SetAttribute{Required: true, ElementType: types.StringType,
+			Description: "Chaves das permissões concedidas (ex.: `schedule:view`). O catálogo ativo está no data source `plantao365_permissions`."},
 		"is_default": schema.BoolAttribute{Optional: true, Computed: true,
+			Description:   "Papel padrão, aplicado a quem não tem papel na equipe. Sempre há exatamente um: defina `true` em outro papel para trocar; `false` no padrão atual é recusado. Omitido, não muda.",
 			PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()}},
 	}}
 }
 
 func idAttribute() schema.StringAttribute {
-	return schema.StringAttribute{Computed: true,
+	return schema.StringAttribute{Computed: true, Description: "Id gerado pela aplicação.",
 		PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}}
 }
 
@@ -155,12 +158,12 @@ func (d *roleDataSource) Configure(_ context.Context, req datasource.ConfigureRe
 }
 
 func (d *roleDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = dschema.Schema{Attributes: map[string]dschema.Attribute{
-		"name":        dschema.StringAttribute{Required: true},
-		"id":          dschema.StringAttribute{Computed: true},
-		"description": dschema.StringAttribute{Computed: true},
-		"permissions": dschema.SetAttribute{Computed: true, ElementType: types.StringType},
-		"is_default":  dschema.BoolAttribute{Computed: true},
+	resp.Schema = dschema.Schema{Description: "Consulta um papel existente pelo nome (ex.: `Gestor`, `Membro`).", Attributes: map[string]dschema.Attribute{
+		"name":        dschema.StringAttribute{Required: true, Description: "Nome exato do papel, diferenciando maiúsculas."},
+		"id":          dschema.StringAttribute{Computed: true, Description: "Id do papel."},
+		"description": dschema.StringAttribute{Computed: true, Description: "Descrição do papel."},
+		"permissions": dschema.SetAttribute{Computed: true, ElementType: types.StringType, Description: "Chaves das permissões concedidas."},
+		"is_default":  dschema.BoolAttribute{Computed: true, Description: "Indica se é o papel padrão."},
 	}}
 }
 
@@ -198,8 +201,8 @@ func (d *permissionsDataSource) Configure(_ context.Context, req datasource.Conf
 }
 
 func (d *permissionsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = dschema.Schema{Attributes: map[string]dschema.Attribute{
-		"keys": dschema.SetAttribute{Computed: true, ElementType: types.StringType},
+	resp.Schema = dschema.Schema{Description: "Catálogo de permissões ativas, do core e dos plugins.", Attributes: map[string]dschema.Attribute{
+		"keys": dschema.SetAttribute{Computed: true, ElementType: types.StringType, Description: "Chaves das permissões, para usar em `plantao365_role.permissions`."},
 	}}
 }
 
