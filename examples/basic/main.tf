@@ -9,8 +9,8 @@ terraform {
 # endpoint e token vêm de PLANTAO365_ENDPOINT e PLANTAO365_TOKEN.
 provider "plantao365" {}
 
-module "plantao365" {
-  source = "../../modules/plantao365"
+module "config" {
+  source = "../../modules/config"
 
   roles = {
     "Plantonista Sênior" = {
