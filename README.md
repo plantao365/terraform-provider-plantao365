@@ -6,7 +6,7 @@
 
 Configura o [Plantão365](https://github.com/plantao365/app) como código: papéis e permissões, usuários, equipes, membros, parâmetros das equipes e retenção da auditoria.
 
-> **Status: em desenvolvimento.** Ainda não publicado no Terraform Registry; o provider é compilado localmente.
+Publicado no Terraform Registry: [`plantao365/plantao365`](https://registry.terraform.io/providers/plantao365/plantao365/latest). O `terraform init` baixa o provider.
 
 Uso detalhado na **[wiki](https://github.com/plantao365/terraform-provider-plantao365/wiki)**:
 
@@ -18,7 +18,7 @@ Uso detalhado na **[wiki](https://github.com/plantao365/terraform-provider-plant
 
 - Plantão365 **2.16.0 ou mais novo** (tokens de API).
 - Terraform 1.5 ou mais novo.
-- Go 1.25 ou mais novo, para compilar.
+- Go 1.25 ou mais novo, só para compilar a partir do código.
 - Um [token de API](https://github.com/plantao365/terraform-provider-plantao365/wiki/Token-de-API).
 
 ## Exemplo

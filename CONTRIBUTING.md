@@ -69,8 +69,8 @@ go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@latest genera
    gpg --armor --export-secret-keys <ID> | gh secret set GPG_PRIVATE_KEY --repo plantao365/terraform-provider-plantao365
    gh secret set PASSPHRASE --repo plantao365/terraform-provider-plantao365
    ```
-3. Entre em [registry.terraform.io](https://registry.terraform.io) com o GitHub, dando acesso à organização `plantao365`.
-4. Em **User Settings › Signing Keys**, adicione a chave pública (`gpg --armor --export <ID>`) no namespace `plantao365`.
-5. Depois do primeiro release, use **Publish › Provider** e escolha este repositório.
+3. Entre no [HCP Terraform](https://app.terraform.io), na organização `plantao365`, e instale o app **Terraform Cloud** na organização `plantao365` do GitHub, com acesso a este repositório.
+4. Em **Registry › Public Namespaces**, reivindique o namespace `plantao365` e, em **Settings › New GPG Key**, cadastre a chave pública (`gpg --armor --export <ID>`).
+5. Depois do primeiro release, use **Publish › Provider** e escolha este repositório (categoria `Utility`). Os releases seguintes são publicados sozinhos.
 
 Guarde a chave privada e a senha em um cofre. Nunca as commite.
