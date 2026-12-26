@@ -32,13 +32,13 @@ Cada commit segue **Gitmoji + Conventional Commits**, o mesmo padrão do app:
 
 - Assunto com no máximo 100 caracteres.
 - `tipo`: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`.
-- `escopo`: `provider`, `module`, `ci`, etc.
+- `escopo`: `provider`, `ci`, etc.
 
 Exemplos:
 
 ```
 ✨ feat(provider): adiciona recurso de feriados
-🐛 fix(module): corrige papel referenciado só em membros
+🐛 fix(provider): corrige vínculo pendente no import
 📝 docs: atualiza instalação
 ```
 

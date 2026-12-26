@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/terraform-icon.png" width="96" alt="Plantão365 + Terraform" /></p>
 
-# Terraform: provider e módulo do Plantão365
+# Terraform: provider do Plantão365
 
 [![ci](https://github.com/plantao365/terraform-provider-plantao365/actions/workflows/ci.yml/badge.svg)](https://github.com/plantao365/terraform-provider-plantao365/actions/workflows/ci.yml)
 
@@ -34,7 +34,8 @@ terraform {
 provider "plantao365" {}
 
 module "config" {
-  source = "git::https://github.com/plantao365/terraform-provider-plantao365.git//modules/config?ref=main"
+  source  = "plantao365/config/plantao365"
+  version = "~> 1.0"
 
   users = { "ana@example.com" = { name = "Ana" } }
   teams = { "NOC" = { members = { "ana@example.com" = { role = "Gestor" } } } }
@@ -70,8 +71,7 @@ Exemplo completo em [`examples/basic`](examples/basic/main.tf).
 | Caminho | Papel |
 | --- | --- |
 | `*.go` | provider `plantao365` (terraform-plugin-framework) |
-| `modules/config` | módulo que declara a configuração inteira em mapas |
-| `examples/basic` | exemplo de uso do módulo |
+| `examples/basic` | exemplo de uso do [módulo `plantao365/config`](https://registry.terraform.io/modules/plantao365/config/plantao365/latest) ([repositório](https://github.com/plantao365/terraform-plantao365-config)) |
 | `docs/` | ícone |
 
 ## Desenvolvimento

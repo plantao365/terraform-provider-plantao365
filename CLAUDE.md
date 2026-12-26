@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Provider e módulo Terraform do Plantão365. Visão geral no [README](README.md); contribuição no [CONTRIBUTING](CONTRIBUTING.md).
+Provider Terraform do Plantão365; o módulo fica em [`terraform-plantao365-config`](https://github.com/plantao365/terraform-plantao365-config). Visão geral no [README](README.md); contribuição no [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Idioma
 
@@ -16,7 +16,7 @@ Não presuma contrato. Antes de criar ou alterar um recurso, leia o `router.ts` 
 - HTTP só por `client.go` (Bearer, `X-Requested-With`, `X-Team-Id`, erros tipados).
 - `Read` remove do estado o que não existe mais (`notFound`).
 - Atributo que o servidor muda sozinho não usa `UseStateForUnknown`.
-- Recurso novo atualiza: `provider.go`, `modules/config`, `examples/basic`, tabela do README e wiki.
+- Recurso novo atualiza: `provider.go`, o módulo [`terraform-plantao365-config`](https://github.com/plantao365/terraform-plantao365-config), `examples/basic`, tabela do README e wiki.
 
 ## Teste
 
