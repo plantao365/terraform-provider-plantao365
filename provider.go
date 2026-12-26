@@ -25,7 +25,7 @@ func (p *p365Provider) Metadata(_ context.Context, _ provider.MetadataRequest, r
 }
 
 func (p *p365Provider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
-	resp.Schema = schema.Schema{Attributes: map[string]schema.Attribute{
+	resp.Schema = schema.Schema{Description: "Configura o Plantão365: papéis, usuários, equipes, membros e parâmetros.", Attributes: map[string]schema.Attribute{
 		"endpoint": schema.StringAttribute{Optional: true, Description: "URL da API. Padrão: PLANTAO365_ENDPOINT."},
 		"token":    schema.StringAttribute{Optional: true, Sensitive: true, Description: "Token de API. Padrão: PLANTAO365_TOKEN."},
 	}}
