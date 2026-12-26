@@ -26,3 +26,55 @@ jobs:
           printf 'provider_installation {\n  dev_overrides {\n    "plantao365/plantao365" = "%s/bin"\n  }\n  direct {}\n}\n' "$PWD" > dev.tfrc
           TF_CLI_CONFIG_FILE="$PWD/dev.tfrc" terraform -chdir=examples/basic init -backend=false
           TF_CLI_CONFIG_FILE="$PWD/dev.tfrc" terraform -chdir=examples/basic validate
+      # Falha no PR, e não no release, se o empacotamento quebrar.
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          version: '~> v2'
+          args: release --snapshot --clean --skip=sign
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Sem a chave o Registry recusa o release; melhor não criar tag.
+      - name: Verifica a chave de assinatura
+        id: key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          if [ -n "$GPG_PRIVATE_KEY" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::secret GPG_PRIVATE_KEY não configurado; release pulado (ver CONTRIBUTING)"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.key.outputs.ok
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v6
+        if: steps.key.outputs.ok
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ok
+        with:
+          node-version: 24
+      - uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        if: steps.key.outputs.ok
+        id: gpg
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.PASSPHRASE }}
+      - uses: goreleaser/goreleaser-action@v7
+        if: steps.key.outputs.ok
+        with:
+          version: '~> v2'
+          install-only: true
+      - if: steps.key.outputs.ok
+        run: npx -y -p semantic-release@25 -p semantic-release-gitmoji@1 -p @semantic-release/exec@7 semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPG_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}

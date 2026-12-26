@@ -1,0 +1,8 @@
+{
+  "branches": ["main"],
+  "tagFormat": "v${version}",
+  "plugins": [
+    "semantic-release-gitmoji",
+    ["@semantic-release/exec", { "publishCmd": "goreleaser release --clean 1>&2" }]
+  ]
+}

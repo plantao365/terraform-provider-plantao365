@@ -42,4 +42,35 @@ Exemplos:
 📝 docs: atualiza instalação
 ```
 
-O repositório ainda não tem release automático nem publicação no Terraform Registry.
+## Versionamento e release
+
+| Gitmoji                        | Versão      |
+| ------------------------------ | ----------- |
+| 💥 (breaking change)           | major       |
+| ✨ (funcionalidade)            | minor       |
+| 🐛, 🚑️, 🔒️                     | patch       |
+| demais (📝 ♻️ ✅ 🔧 …)          | sem release |
+
+A cada push em `main`, o [ci](.github/workflows/ci.yml) valida e roda o semantic-release, que cria a tag `vX.Y.Z` e chama o GoReleaser para publicar o GitHub Release com os binários, o manifest e os checksums assinados. O Terraform Registry detecta o release sozinho.
+
+Sem o secret `GPG_PRIVATE_KEY` o release é pulado. Se o GoReleaser falhar depois de a tag ser criada, apague a tag e rode o workflow de novo.
+
+Depois de mudar um schema, regenere a documentação do Registry:
+
+```bash
+go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@latest generate --provider-name plantao365
+```
+
+### Configuração única do Terraform Registry
+
+1. Gere uma chave GPG **RSA** (o Registry não aceita o padrão ECC): `gpg --full-generate-key`.
+2. Grave os secrets:
+   ```bash
+   gpg --armor --export-secret-keys <ID> | gh secret set GPG_PRIVATE_KEY --repo plantao365/terraform-provider-plantao365
+   gh secret set PASSPHRASE --repo plantao365/terraform-provider-plantao365
+   ```
+3. Entre em [registry.terraform.io](https://registry.terraform.io) com o GitHub, dando acesso à organização `plantao365`.
+4. Em **User Settings › Signing Keys**, adicione a chave pública (`gpg --armor --export <ID>`) no namespace `plantao365`.
+5. Depois do primeiro release, use **Publish › Provider** e escolha este repositório.
+
+Guarde a chave privada e a senha em um cofre. Nunca as commite.
